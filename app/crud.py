@@ -1,4 +1,5 @@
 from sqlalchemy.orm import Session
+import pandas as pd
 from . import models
 
 
@@ -36,21 +37,49 @@ def get_employees(
     return query.offset(skip).limit(limit).all()
 
 def create_many_employees(db, dataframe):
+
     employees = []
 
-    for _, row in dataframe.iterrows():
-        employee = models.Employee(
-            name=row["name"],
-            department=row["department"],
-            salary=row["salary"],
-            hire_date=row["hire_date"].date(),
-            status=row["status"],
-            email=row["email"],
-        )
 
-        employees.append(employee)
+    try:
 
-    db.add_all(employees)
-    db.commit()
+        for _, row in dataframe.iterrows():
 
-    return len(employees)
+            employee = models.Employee(
+
+                name=row["name"],
+
+                department=row["department"],
+
+                salary=float(row["salary"]),
+
+
+                hire_date=(
+                    row["hire_date"].date()
+                    if pd.notna(row["hire_date"])
+                    else None
+                ),
+
+
+                status=row["status"],
+
+                email=row["email"]
+            )
+
+
+            employees.append(employee)
+
+
+        db.add_all(employees)
+
+        db.commit()
+
+
+        return len(employees)
+
+
+    except Exception:
+
+        db.rollback()
+
+        raise

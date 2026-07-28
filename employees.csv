@@ -1,0 +1,11 @@
+id,name,department,salary,hire_date,status,email
+1,John,Engineering,75000,2024-01-15,active,john@example.com
+2,Alice,HR,60000,2023-06-10,active,alice@example.com
+3,Bob,Engineering,85000,2022-03-20,inactive,bob@example.com
+4,David,Finance,90000,2024-06-01,active,david@example.com
+5,Emma,Engineering,95000,2021-11-05,active,emma@example.com
+6,Sophia,Marketing,65000,2024-02-18,active,sophia@example.com
+7,Michael,Finance,70000,2022-08-25,inactive,michael@example.com
+8,Olivia,HR,62000,2023-04-14,active,olivia@example.com
+9,James,Engineering,105000,2024-05-30,active,james@example.com
+10,Charlotte,Marketing,68000,2023-10-08,active,charlotte@example.com

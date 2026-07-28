@@ -59,7 +59,7 @@ def get_hiring_trends(db):
 
     trends = (
         df.set_index("hire_date")
-        .resample("M")
+        .resample("ME")
         .size()
         .to_dict()
     )

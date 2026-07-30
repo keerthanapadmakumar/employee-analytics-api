@@ -10,11 +10,10 @@ from .auth import router as auth_router
 from .init_admin import create_admin_user
 
 
-# Create all database tables
+
 Base.metadata.create_all(bind=engine)
 
 
-# Create default admin user
 db = SessionLocal()
 
 try:
@@ -30,7 +29,7 @@ app = FastAPI(
 )
 
 
-# Register routers
+
 app.include_router(auth_router)
 app.include_router(data.router)
 app.include_router(analytics.router)
